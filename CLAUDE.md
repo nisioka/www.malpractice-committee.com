@@ -161,4 +161,8 @@ python3 _automation/build_search.py                      # サイト内検索の
   入らない。WordPress 時代の HTML を取り込み直したときは
   `_automation/remove_dead_feeds.py` を掛け直す（冪等）。
 - `wp-json/` は oEmbed discovery が参照するため残置（robots.txt でクロール除外済み）。
-- `pykakasi` 無しでも動作する（病院索引が「その他」に集約されるだけ）。
+- `pykakasi` 無しでも動作する（病院索引が「その他」に集約されるだけ）。pykakasi は固有名詞を読み違える
+  （明海＝あけみ、市民＝したみ など）ので、誤る病院は `build_hospital_index.py` の `READING_OVERRIDES` に
+  正しい読みを書く。新しい病院を足した週は、索引に付いた読みを確かめる。
+- **一覧の地図入りカード**: WordPress 時代のカードには地図入りのものがある。`rebuild_listings.py` は、
+  そのカードがあるページにだけ地図の読み込み（Google Maps と simple-map）を置き、無いページからは外す。

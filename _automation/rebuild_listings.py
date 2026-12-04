@@ -22,6 +22,12 @@
 
   回帰テスト: 新規0件なら全ページがバイト単位で元に戻る（--check）。
 
+  地図の読み込み: WordPress 時代の病院記事のカードには地図（simple-map プラグインの
+  `class="simplemap"`）入りのものがあり、地図はページ末尾の Google Maps と simple-map の
+  読み込みで描かれる。カードだけ別のページへ送ると、送り先に読み込みが無く地図が出ない。
+  そこでカード列を差し替えた後、地図入りのカードがあるページには読み込みを入れ、無い
+  ページからは外す（読み込みの行は今ある一覧ページから取るので、キーをここに書かない）。
+
 使い方:
   python3 _automation/rebuild_listings.py [new_articles.json] [--check]
 """
@@ -44,6 +50,27 @@ CARD_DATE_RE = re.compile(r'itemprop="datePublished" datetime="([^"]+)"')
 
 
 CARD_ID_RE = re.compile(r'<article id="post-(\d+)"')
+
+MAP_CARD = 'class="simplemap"'
+MAP_SCRIPTS_RE = re.compile(
+    r'\n<script type="text/javascript" src="[^"]*" id="google-maps-api-js"></script>'
+    r'\n<script type="text/javascript" src="[^"]*/simple-map\.min\.js[^"]*" id="simplemap-js"></script>')
+# 地図の読み込みを入れる位置（この行の直後。無ければ </body> の直前）
+MAP_ANCHOR_RE = re.compile(r'<script type="text/javascript" src="[^"]*" id="amazonjs-js"></script>')
+
+
+def sync_map_scripts(html: str, body: str, scripts: str) -> str:
+    """カード列 body に地図があればページ末尾 html に地図の読み込みを入れ、無ければ外す。"""
+    has = MAP_SCRIPTS_RE.search(html)
+    if MAP_CARD in body:
+        if has:
+            return html
+        m = MAP_ANCHOR_RE.search(html)
+        if m:
+            return html[:m.end()] + scripts + html[m.end():]
+        i = html.rindex("</body>")
+        return html[:i] + scripts.lstrip("\n") + "\n" + html[i:]
+    return MAP_SCRIPTS_RE.sub("", html, count=1) if has else html
 
 
 def card_post_id(card: str) -> int:
@@ -197,11 +224,19 @@ def main(argv):
         # ページ数を増やさない方針: あふれ分は最終ページに載せる（nav不変を維持）
         chunks[-1].extend(overflow)
 
+    # 地図の読み込みの行（今ある一覧ページのどれかから取る）
+    map_scripts = next((m.group(0) for m in (MAP_SCRIPTS_RE.search(parts[n]["after"]) for n in pages) if m), None)
+
     mismatches = 0
     for i, n in enumerate(pages):
         p = parts[n]
         body = join_cards(chunks[i], p["sep"], p["prefix"], p["specials"], p["suffix"])
-        new_html = p["before"] + p["open"] + body + p["close"] + p["after"]
+        after = p["after"]
+        if map_scripts is not None:
+            after = sync_map_scripts(after, body, map_scripts)
+        elif MAP_CARD in body:
+            raise SystemExit(f"page {n}: 地図入りのカードがあるが、地図の読み込みの行がどの一覧ページにも無い")
+        new_html = p["before"] + p["open"] + body + p["close"] + after
         path = page_path(n)
         if check:
             if new_html != path.read_text(encoding="utf-8"):

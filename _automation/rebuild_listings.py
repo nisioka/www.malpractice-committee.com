@@ -227,15 +227,21 @@ def main(argv):
     # 地図の読み込みの行（今ある一覧ページのどれかから取る）
     map_scripts = next((m.group(0) for m in (MAP_SCRIPTS_RE.search(parts[n]["after"]) for n in pages) if m), None)
 
+    bodies = [join_cards(chunks[i], parts[n]["sep"], parts[n]["prefix"], parts[n]["specials"],
+                         parts[n]["suffix"]) for i, n in enumerate(pages)]
+    if map_scripts is None:
+        # 1ページも書き込む前に止める（途中まで書くと一覧が食い違う）
+        bad = [n for n, body in zip(pages, bodies) if MAP_CARD in body]
+        if bad:
+            raise SystemExit(f"地図入りのカードがあるが、地図の読み込みの行がどの一覧ページにも無い: page {bad}")
+
     mismatches = 0
     for i, n in enumerate(pages):
         p = parts[n]
-        body = join_cards(chunks[i], p["sep"], p["prefix"], p["specials"], p["suffix"])
+        body = bodies[i]
         after = p["after"]
         if map_scripts is not None:
             after = sync_map_scripts(after, body, map_scripts)
-        elif MAP_CARD in body:
-            raise SystemExit(f"page {n}: 地図入りのカードがあるが、地図の読み込みの行がどの一覧ページにも無い")
         new_html = p["before"] + p["open"] + body + p["close"] + after
         path = page_path(n)
         if check:

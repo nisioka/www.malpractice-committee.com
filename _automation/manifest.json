@@ -150,6 +150,20 @@
  },
  "posts": [
   {
+   "post_id": 1092,
+   "category_slug": "juntendo",
+   "date": "2026-12-04T10:00:00+09:00",
+   "title": "胆管の内視鏡検査後に女性死亡、二審は遺族の逆転敗訴　東京高裁が順天堂医院側への約6千万円の賠償命令を取り消し",
+   "slug": "juntendo-endoscopy-death-high-court-reversal-2026"
+  },
+  {
+   "post_id": 1091,
+   "category_slug": "ogaki-mh",
+   "date": "2026-12-04T10:00:00+09:00",
+   "title": "乳房再建手術の失敗と胸部X線での肺がん見落とし、医療事故2件で計570万円の和解へ　大垣市民病院",
+   "slug": "ogaki-mh-breast-reconstruction-lung-cancer-settlement-2026"
+  },
+  {
    "post_id": 1090,
    "category_slug": "others",
    "date": "2026-11-20T10:00:00+09:00",

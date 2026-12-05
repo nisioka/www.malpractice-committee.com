@@ -17,8 +17,8 @@ WordPressを静的HTML化した本サイトに、**新しいニュース記事�
 | `build_manifest.py` | 全記事を走査し `manifest.json`（重複判定・索引の情報源）を生成 |
 | `generate_article.py` | 構造化JSON → 記事ページ(PC版 index.html)を生成、post_id採番 |
 | `build_category.py` | 病院カテゴリページに新記事を反映。病院ページ（`hp-wrap`）と WordPress 由来の一覧は作り直さず、新記事のカードを日付順の位置に差し込む。このスクリプトが作った簡易一覧と新病院のページだけ作り直す。`--posts=<post_id>,...` で新記事を指定できる |
-| `rebuild_listings.py` | トップ + page/N の一覧を非破壊シフトで再生成。カードは公開日時の新しい順（同時刻は今の順のまま）。入力と同じ post_id のカードが既にあれば、足さずに置き換える（`--check`で回帰テスト） |
-| `build_hospital_index.py` | 病院索引 `hospital-info/index.html` を全網羅で再生成 |
+| `rebuild_listings.py` | トップ + page/N の一覧を非破壊シフトで再生成。カードは公開日時の新しい順（同時刻は今の順のまま）。入力と同じ post_id のカードが既にあれば、足さずに置き換える。地図（`class="simplemap"`）入りのカードがあるページにだけ、ページ末尾の Google Maps と simple-map の読み込みを置く（`--check`で回帰テスト） |
+| `build_hospital_index.py` | 病院索引 `hospital-info/index.html` を全網羅で再生成。病院名の読みは pykakasi で付け、固有名詞で読み違えるものはスクリプト内の `READING_OVERRIDES`（カテゴリslug → ひらがな）で正す。新しい病院を足したら索引の読みを確かめ、誤っていれば表に足す |
 | `build_sitemap.py` | `sitemap.xml` をルートに全網羅で再生成（manifest + 実在ページから）。ページの HTML を読み、noindex のものと canonical が自分以外を指すものは載せない。`<loc>` はページ自身の canonical |
 | `check_links.py` | 全HTML/CSSのサイト内参照（画像・CSS・JS・リンク）を実体と突き合わせ、壊れ方の種類ごとに集計 |
 | `fix_refs.py` | 上記のうち機械的に直せるものを一括修正（実体の無い `srcset` 候補の削除、`/<親>/<slug>` 形の記事リンクの書き換え）。冪等 |

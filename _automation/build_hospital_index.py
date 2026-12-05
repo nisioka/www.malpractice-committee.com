@@ -8,6 +8,7 @@ manifest から「記事のある病院カテゴリ」を全て集め、五十�
 差し替える。旧 nisioka.github.io リンクも正規ホストへ是正される。
 
 五十音判定に pykakasi を使う（未導入なら pip 導入を促し「その他」に集約）。
+pykakasi は固有名詞を読み違えるので、誤る病院は READING_OVERRIDES に正しい読みを書く。
 """
 import html as htmllib
 import json
@@ -38,6 +39,42 @@ ROWS = [
     ("わ行", "わをん"),
 ]
 CHAR_TO_ROW = {c: name for name, chars in ROWS for c in chars}
+
+# pykakasi が読み違える病院の正しい読み（カテゴリslug → ひらがな）。
+# 読みは索引の掲載行・並び順と、絞り込み検索の対象（data-text）に使う。
+# 新しい病院を足したら、生成された読みを確かめ、誤っていればここへ足す。
+READING_OVERRIDES = {
+    # 固有名詞の読み違い
+    "meikai": "めいかいびょういん",                              # 明海病院
+    "koseikan": "さがけんいりょうせんたーこうせいかん",            # 佐賀県医療センター好生館
+    "kenkou-seikyou": "けんせいびょういん",                      # 健生病院
+    "hospital-sanda": "さんだしみんびょういん",                   # 三田市民病院
+    "oiki": "おいきれでぃすくりにっく",                           # 老木レディスクリニック
+    "kahoku-hospital": "やまがたけんりつかほくびょういん",          # 山形県立河北病院
+    "shin-kokura": "しんこくらびょういん",                        # 新小倉病院
+    "toyota-kai": "かりやとよたそうごうびょういん",                # 刈谷豊田総合病院
+    # 「市民」を「したみ」、「市立」を「いちりつ」と読むもの
+    "city-aomori": "あおもりしみんびょういん",                    # 青森市民病院
+    "city-fujisawa": "ふじさわしみんびょういん",                  # 藤沢市民病院
+    "gmhosp": "ぎふしみんびょういん",                             # 岐阜市民病院
+    "hosp-niigata": "にいがたしみんびょういん",                   # 新潟市民病院
+    "med-takaoka": "たかおかしみんびょういん",                    # 高岡市民病院
+    "nishi-kcho": "こうべしりついりょうせんたーにししみんびょういん",  # 神戸市立医療センター西市民病院
+    "city-chiba": "ちばしりつかいひんびょういん",                  # 千葉市立海浜病院
+    "yokohama-cu": "よこはましりつだいがくふぞくびょういん",        # 横浜市立大学付属病院
+    "yokohama-shiminhosp": "よこはましりつしみんびょういん",        # 横浜市立市民病院
+    # 「県立中央」「県立中部」を「りっちゅう」と詰めるもの
+    "aomori-kenbyo": "あおもりけんりつちゅうおうびょういん",        # 青森県立中央病院
+    "cent-hosp-pref-niigata": "にいがたけんりつちゅうおうびょういん",  # 新潟県立中央病院
+    "chp-kagawa": "かがわけんりつちゅうおうびょういん",            # 香川県立中央病院
+    "hosp-pref-okinawa": "おきなわけんりつちゅうぶびょういん",      # 沖縄県立中部病院
+    "pref-yamanashi": "やまなしけんりつちゅうおうびょういん",        # 山梨県立中央病院
+    "tottori-central": "とっとりけんりつちゅうおうびょういん",       # 鳥取県立中央病院
+    "ypch": "やまがたけんりつちゅうおうびょういん",                 # 山形県立中央病院
+    # 頭のラテン文字・全角英字をかなにしないもの
+    "ntt-east": "えぬてぃーてぃーひがしにほんかんとうびょういん",       # ＮＴＴ東日本関東病院
+    "toride-medical": "じぇいえーとりでそうごういりょうせんたー",    # JAとりで総合医療センター
+}
 
 
 def get_reading():
@@ -184,7 +221,7 @@ def build_content(manifest, yomi) -> str:
         if slug in NON_HOSPITAL or not slug:
             continue
         name = cats.get(slug, slug)
-        reading = yomi(name) if yomi else ""
+        reading = (READING_OVERRIDES.get(slug) or yomi(name)) if yomi else ""
         entries.append({
             "slug": slug, "name": name, "reading": reading,
             "row": row_of(reading) if yomi else "その他",

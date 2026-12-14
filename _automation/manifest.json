@@ -12,6 +12,7 @@
   "chikusei": "筑西市民病院",
   "chitose-municipal": "市立千歳市民病院",
   "chp-kagawa": "香川県立中央病院",
+  "chubu-rosai-hospital": "中部ろうさい病院",
   "chuo-kcho": "神戸市立医療センター中央市民病院",
   "city-aomori": "青森市民病院",
   "city-bizen-okayama": "備前市立病院",
@@ -143,12 +144,27 @@
   "west-medical-center-city-nagoya": "名古屋市立西部医療センター病院",
   "yamaga-medical-center": "山鹿市民医療センター",
   "ymghp": "山口県立総合医療センター",
+  "yokkaichi-municipal-hospital": "市立四日市病院",
   "yokohama-cu": "横浜市立大学付属病院",
   "yokohama-shiminhosp": "横浜市立市民病院",
   "yokote-mhp": "横手病院",
   "ypch": "山形県立中央病院"
  },
  "posts": [
+  {
+   "post_id": 1094,
+   "category_slug": "yokkaichi-municipal-hospital",
+   "date": "2026-12-11T10:00:00+09:00",
+   "title": "頸動脈ステント留置術中に心タンポナーデ、70代女性死亡　市立四日市病院が遺族に2000万円支払いへ",
+   "slug": "yokkaichi-municipal-carotid-stent-death-settlement-2026"
+  },
+  {
+   "post_id": 1093,
+   "category_slug": "chubu-rosai-hospital",
+   "date": "2026-12-11T10:00:00+09:00",
+   "title": "肺がん手術後の経過観察を怠り、再発に気づかず男性死亡　名古屋地裁が中部ろうさい病院の運営法人に約247万円の賠償命令",
+   "slug": "chubu-rosai-lung-cancer-followup-ruling-2026"
+  },
   {
    "post_id": 1092,
    "category_slug": "juntendo",

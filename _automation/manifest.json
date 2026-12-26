@@ -34,6 +34,7 @@
   "gmhosp": "岐阜市民病院",
   "h-osaki": "大崎市民病院",
   "handa-city-hospital": "半田市立半田病院",
+  "harima-himeji-general-medical-center": "兵庫県立はりま姫路総合医療センター",
   "hemc": "兵庫県災害医療センター",
   "hirakatacity-hp": "市立ひらかた病院",
   "hirohata-hp": "製鉄記念広畑病院",
@@ -116,8 +117,10 @@
   "pref-kochi": "高知県立あき総合病院",
   "pref-saitama": "埼玉県立がんセンター",
   "pref-yamanashi": "山梨県立中央病院",
+  "saiseikai-shimonoseki": "山口県済生会下関総合病院",
   "saitama-childrens-medical-center": "埼玉県立小児医療センター",
   "saitama-med": "埼玉医科大学病院",
+  "sakai-city-medical-center": "堺市立総合医療センター",
   "sbthp": "新発田病院",
   "scchr": "静岡がんセンター",
   "sekisonh": "総合せき損センター",
@@ -151,6 +154,27 @@
   "ypch": "山形県立中央病院"
  },
  "posts": [
+  {
+   "post_id": 1098,
+   "category_slug": "saiseikai-shimonoseki",
+   "date": "2026-12-25T10:00:00+09:00",
+   "title": "持参薬の確認不足で抗リウマチ薬を過剰投与、70代女性死亡　済生会下関総合病院が謝罪、遺族と調停成立",
+   "slug": "saiseikai-shimonoseki-methotrexate-overdose-death-2026"
+  },
+  {
+   "post_id": 1097,
+   "category_slug": "harima-himeji-general-medical-center",
+   "date": "2026-12-25T10:00:00+09:00",
+   "title": "カリウム値が基準超えでも補充薬の投与を継続、術後の70代女性死亡　はりま姫路総合医療センターが謝罪",
+   "slug": "harima-himeji-potassium-overdose-death-2026"
+  },
+  {
+   "post_id": 1096,
+   "category_slug": "sakai-city-medical-center",
+   "date": "2026-12-25T10:00:00+09:00",
+   "title": "心臓カテーテル治療中に心停止、ECMO（エクモ）の管で動脈損傷し80代女性死亡　堺市立総合医療センターが謝罪",
+   "slug": "sakai-city-pci-ecmo-artery-injury-death-2026"
+  },
   {
    "post_id": 1095,
    "category_slug": "hospital-mutsu",

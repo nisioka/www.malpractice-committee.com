@@ -66,6 +66,7 @@
   "juntendo": "順天堂医院",
   "kagoshima-med": "隼人福島眼科",
   "kahoku-hospital": "山形県立河北病院",
+  "kanagawa-cancer-center": "神奈川県立がんセンター",
   "kanagawa-pho": "神奈川県立病院機構",
   "kasukabe-cityhp": "春日部市立病院",
   "kc-hospital": "杵築中央病院",
@@ -154,6 +155,20 @@
   "ypch": "山形県立中央病院"
  },
  "posts": [
+  {
+   "post_id": 1100,
+   "category_slug": "kanagawa-cancer-center",
+   "date": "2027-01-01T10:00:00+09:00",
+   "title": "食道がん手術後に腸ろうチューブが十二指腸を突き破り60代男性死亡、位置確認は「標準からの逸脱」　神奈川県立がんセンターが調査報告書を公表",
+   "slug": "kanagawa-cancer-center-jejunostomy-tube-death-report-2026"
+  },
+  {
+   "post_id": 1099,
+   "category_slug": "akita-u",
+   "date": "2027-01-01T10:00:00+09:00",
+   "title": "心電図モニターのアラームを確認せず消音、心停止の発見遅れ患者死亡　秋田大学医学部附属病院が謝罪",
+   "slug": "akita-u-ecg-alarm-fatigue-death-2026"
+  },
   {
    "post_id": 1098,
    "category_slug": "saiseikai-shimonoseki",
